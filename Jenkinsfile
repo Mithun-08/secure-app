@@ -51,7 +51,7 @@ pipeline {
             }
         }
 
-         /*stage('Sign Image (Keyless)') {
+         stage('Sign Image (Keyless)') {
             steps {
                 withCredentials([file(credentialsId: cfg.gcpKeyCredentialsId, variable: 'GCP_KEY')]) {
                     sh """
@@ -61,6 +61,6 @@ pipeline {
                     """
                 }
             }
-        }*/
+        }
     }
 }
