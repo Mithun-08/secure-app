@@ -176,7 +176,7 @@ A useful yardstick is **SLSA** ("salsa"), a framework for rating build security.
 
 ## Why these tools, and the alternatives
 
-The original reasons were not written down. The "why it fits" column is reconstructed from the design and commit history.
+The tools were chosen to meet a company requirement. The "why it fits" column explains what each one does well here, and the alternatives are for anyone free to choose differently.
 
 | Choice | Why it fits | Main alternatives | When the alternative is better |
 |---|---|---|---|
