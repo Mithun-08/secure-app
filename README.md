@@ -21,7 +21,7 @@ flowchart TD
 
 | Protection | Tool | What it catches |
 |---|---|---|
-| Dependency integrity | [maven-lockfile](https://github.com/chains-project/maven-lockfile) | A dependency whose version or SHA-256 checksum differs from `lockfile.json`. The build fails. |
+| Dependency integrity | [maven-lockfile](https://github.com/chains-project/maven-lockfile) | A dependency whose version, or checksum published by the Maven repository, differs from `lockfile.json`. The build fails. |
 | Image signing | cosign and Fulcio | An image that was changed, or signed by someone other than the pipeline, when the signature is verified. |
 | Public audit trail | Rekor | Signing events that would otherwise go unnoticed. Entries are append-only. |
 | Least privilege | `Containerfile` | The app runs as a non-root user. |
@@ -48,7 +48,7 @@ Defined in the [`Jenkinsfile`](Jenkinsfile):
 | `Containerfile` | Image definition (Alpine, Java 17, non-root) |
 | `Jenkinsfile` | Pipeline |
 | `deployment.yaml` | Kubernetes manifest from the earlier K3s stage; the pipeline does not use it now |
-| `docs/` | Setup and verification guides |
+| `docs/` | Project explanation, setup and verification guides |
 
 ## Build locally
 
@@ -70,6 +70,7 @@ mvn io.github.chains-project:maven-lockfile:5.7.0:generate
 
 ## Documentation
 
+- [The project explained](docs/project-explained.md): every tool and term, the full flow, what it prevents, alternatives and gaps
 - [Setup guide](docs/setup.md): tools, Google service account, Jenkins configuration and troubleshooting
 - [Verification guide](docs/verification.md): checking a signature, and showing that the wrong signer is rejected
 
@@ -80,6 +81,9 @@ The last pipeline run was build 25 on 2 July 2026. It completed all stages, incl
 - **Signatures are not enforced.** The pipeline signs images but does not verify them, and nothing blocks an unsigned image from being deployed. Earlier versions had [verify and K3s deploy stages](https://github.com/Mithun-08/secure-app/blob/cdcf621/Jenkinsfile), removed to focus on signing.
 - **The identity token appears in the build log.** Jenkins echoes shell commands, including the token. It is short-lived, but access to live logs should be restricted until this is fixed.
 - **Images are signed by tag.** Signing by digest is safer, because a tag can be moved between push and signing.
+- **Cached dependencies are not checked.** The lockfile check does not notice a tampered JAR in the local Maven cache.
 - **Maven plugins are not locked.** Only project dependencies are. The `includeBuildPlugins` setting in `pom.xml` has no effect.
 - **One long-lived credential remains.** There is no permanent signing key, but Jenkins stores a Google service account key to obtain identity tokens.
 - **The published image is private.** Pulling or verifying it requires GHCR access.
+
+See [the full list of gaps and fixes](docs/project-explained.md#the-gaps).
