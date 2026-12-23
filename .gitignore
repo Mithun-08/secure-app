@@ -1,4 +1,9 @@
+# Build output
 target/
+
+# Exported container image
 sec
+
+# Local config and credentials
 config.groovy
-config.groovy
+*-key.json
